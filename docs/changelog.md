@@ -10,6 +10,12 @@ Each revision is versioned by the date of the revision.
 
 - Reorganised the documentation home page around common Hockeypuck tasks and topics,
   and added a guide to the documentation structure.
+- Updated Hockeypuck from 2.3.3 to 2.4.1. This adds support for RFC 9580 (v6) and RFC 9980
+  post-quantum OpenPGP keys, and initial HKPv2 support. Legacy HKP lookups don't return v6 keys,
+  so older clients are unaffected. SKS reconciliation is not supported with peers running
+  Hockeypuck earlier than 2.4; upstream recommends setting `pksFailover=true` in both directions
+  with partners. Signature packets are now limited by `maxSigPacketLength` (default 65536) instead
+  of `maxPacketLength`.
 
 ## 2026-10-21
 
