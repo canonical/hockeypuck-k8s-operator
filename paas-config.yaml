@@ -6,3 +6,8 @@ port: 11371
 # Hockeypuck Prometheus metrics endpoint.
 metrics-port: 9626
 metrics-path: /metrics
+
+# paas-charm injects the workload environment. The wrapper and migration scripts read the
+# database password through psql, which expects it as PGPASSWORD.
+env:
+  PGPASSWORD: "{{ relations.postgresql.password }}"
