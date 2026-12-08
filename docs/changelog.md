@@ -10,6 +10,10 @@ Each revision is versioned by the date of the revision.
 
 - Reorganised the documentation home page around common Hockeypuck tasks and topics,
   and added a guide to the documentation structure.
+- The rock no longer exports `PGPASSWORD` from `POSTGRESQL_DB_PASSWORD` in its wrapper and
+  migration scripts. `paas-charm` now provides it through the `env` section of
+  `paas-config.yaml`, which needs `paas-charm` 2.0b4 or later. The rock version is bumped to
+  0.4.
 
 ## 2026-10-21
 
